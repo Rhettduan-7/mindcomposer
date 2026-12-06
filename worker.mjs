@@ -1,6 +1,6 @@
 const endsAt = Date.parse('2026-12-07T00:00:00-06:00');
 const limitMs = 300000;
-const event = 'neurohack-2026';
+const event = 'neurohack-2026-round-2';
 const closed = 'The NeuroHack live generation session has ended. The demo tracks are still available.';
 const exhausted = 'The shared five-minute generation allowance has been used. You can still audition the demo.';
 const unavailable = 'Live generation is awaiting setup. You can play the demo track now.';
