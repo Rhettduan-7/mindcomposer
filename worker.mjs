@@ -44,7 +44,19 @@ async function musicAPI(request, env, path) {
     headers:{'xi-api-key':env.ELEVENLABS_API_KEY,'Content-Type':'application/json'},
     body:JSON.stringify({model_id:'music_v2',prompt,music_length_ms:ms})
   });
-  if (!upstream.ok) return json({error:'ElevenLabs could not generate this take (HTTP '+upstream.status+').'},502);
+  if (!upstream.ok) {
+    const {detail} = await upstream.json().catch(() => ({}));
+    const reason = detail?.code || detail?.status;
+    const code = typeof reason === 'string' && /^[a-z0-9_]{1,80}$/i.test(reason) ? reason : 'generation_error';
+    if ([400,401,402,403,422,429].includes(upstream.status)) {
+      await env.DB.prepare('UPDATE music_demo SET reserved_ms = reserved_ms - ? WHERE event = ?').bind(ms,event).run();
+    }
+    if (typeof detail?.message === 'string') {
+      console.warn('Music API rejected request', upstream.status, code,
+        detail.message.replaceAll(env.ELEVENLABS_API_KEY,'[redacted]').replaceAll(prompt,'[prompt]').slice(0,350));
+    }
+    return json({error:'ElevenLabs could not generate this take (HTTP '+upstream.status+').',code},502);
+  }
   return new Response(upstream.body,{headers:{'Content-Type':'audio/mpeg','Cache-Control':'no-store'}});
 }
 
