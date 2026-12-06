@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d0c">
+  <title>Mind Composer — Hear the rhythm in your brain</title>
+  <link rel="stylesheet" href="style.css">
+  <script>if (location.protocol === "file:") location.replace("../Mind-Compose.html" + location.search + location.hash);</script>
+  <script defer src="brain.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="listening.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home" aria-label="Mind Compose home"><i class="mark" aria-hidden="true">∿</i> Mind Composer</a>
+    <nav aria-label="Main"><a href="#home" id="home-link" hidden>Home</a><a id="studio-link" href="#listening">Listening room</a><a href="#references">References</a></nav>
+  </header>
+  <main>
+    <section id="home" data-view aria-labelledby="headline">
+      <div class="hero">
+        <div class="intro">
+          <h1 id="headline" tabindex="-1">Hear the <em>rhythm</em> in your brain</h1>
+          <p class="lede">What if you could play the melody you hear in your head?</p>
+          <div class="actions">
+            <button id="play-idea" class="pill"><span aria-hidden="true">▶</span> Hear the motif</button>
+            <a class="pill" href="#workflow"><span class="flow-icon" aria-hidden="true">⑂</span> Workflow</a>
+          </div>
+          <details class="motif-library" id="motif-library">
+            <summary>Soundtrack library</summary>
+            <ul id="motif-list"></ul>
+          </details>
+          <div class="motif-info"><span id="audio-status" role="status"></span><button id="stop-motif" hidden>Stop</button><button id="choose-motifs" hidden>Choose audio files</button><input id="motif-files" type="file" accept="audio/*" multiple hidden></div>
+        </div>
+        <figure class="visual">
+          <canvas id="brain" aria-label="A rotating brain sculpture that lights up with the motif">A stylized rotating brain.</canvas>
+        </figure>
+      </div>
+      <footer class="home-mission">
+        <p>Mind Composer imagines a future where anyone who loves music can compose and arrange it. With a pair of neurotech headphones, you could hear the melody in your head played back, then shape its sound until it feels like yours. You could start with a few notes you imagine, even if you’ve never played an instrument or learned the name of the style you love.</p>
+      </footer>
+    </section>
+    <section id="workflow" class="page" data-view hidden aria-labelledby="workflow-title">
+      <h1 id="workflow-title" tabindex="-1">Workflow</h1>
+      <p class="section-intro">Follow a melody from imagination to playback.</p>
+      <div class="steps">
+        <div class="list" id="stages" aria-label="Workflow stages"></div>
+        <article class="detail" aria-live="polite" aria-atomic="true">
+          <div id="stage-content">
+            <small id="stage-label"></small><h2 id="stage-title"></h2><div id="stage-copy"></div>
+            <figure id="refine-loop" hidden aria-labelledby="loop-caption">
+              <figcaption id="loop-caption">The reinforcement learning loop</figcaption>
+              <svg viewBox="0 0 350 332" role="img" aria-labelledby="loop-title loop-desc">
+                <title id="loop-title">How a listener’s response guides the next prompt</title>
+                <desc id="loop-desc">The Pattern Recognizer chooses a prompt. Eleven Music generates takes and the listener auditions them. The headset estimates a reward from EEG. An inconclusive response feeds back to the agent for a prompt edit. A confirmed favorite ends the loop.</desc>
+                <defs>
+                  <marker id="loop-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 7 4 1 7" fill="none" stroke="#a4c5ab" stroke-width="1.5"/></marker>
+                  <path id="loop-action" d="M113 58v34"/>
+                  <path id="loop-observe" d="M113 150v34"/>
+                  <path id="loop-again" d="M212 214h103q6 0 6-6V35q0-6-6-6H214"/>
+                  <path id="loop-finish" d="M113 242v39"/>
+                </defs>
+                <g class="loop-edges" marker-end="url(#loop-arrow)">
+                  <use href="#loop-action"/><use href="#loop-observe"/><use href="#loop-again"/><use href="#loop-finish"/>
+                </g>
+                <g class="loop-trace" aria-hidden="true">
+                  <use href="#loop-action" class="loop-pass"/><use href="#loop-observe" class="loop-observe"/>
+                  <use href="#loop-again" class="loop-again"/><use href="#loop-finish" class="loop-finish"/>
+                </g>
+                <g class="loop-node" transform="translate(14 2)">
+                  <rect width="198" height="56" rx="7"/><text x="13" y="20" class="loop-role">AGENT</text><text x="13" y="43">Pattern Recognizer</text>
+                </g>
+                <g class="loop-node" transform="translate(14 94)">
+                  <rect width="198" height="56" rx="7"/><text x="13" y="20" class="loop-role">ENVIRONMENT</text><text x="13" y="43">Eleven Music + listener</text>
+                </g>
+                <g class="loop-node" transform="translate(14 186)">
+                  <rect width="198" height="56" rx="7"/><text x="13" y="20" class="loop-role">REWARD ESTIMATE</text><text x="13" y="43">Listening preference</text>
+                </g>
+                <g class="loop-labels">
+                  <text x="124" y="80">Send prompt</text><text x="102" y="172" text-anchor="end">Playback EEG</text>
+                  <text x="223" y="103">No clear</text><text x="223" y="125">favorite</text>
+                  <text x="223" y="153">Revise prompt</text>
+                  <text x="124" y="267">Listener confirms</text>
+                </g>
+                <g class="loop-end" transform="translate(14 283)">
+                  <rect width="198" height="40" rx="20"/><text x="99" y="26" text-anchor="middle">Keep this take</text>
+                </g>
+              </svg>
+            </figure>
+            <figure id="compose-preview" hidden aria-label="Eleven Music prompt entry demonstration">
+              <div class="composer-screen">
+                <img loading="lazy" alt="Eleven Music prompt interface" src="https://eleven-public-cdn.elevenlabs.io/payloadcms/w0guh3ug2k-image%20%2824%29.webp">
+                <div class="composer-offline" aria-hidden="true">Eleven Music</div>
+                <div class="composer-overlay" aria-hidden="true"><span id="compose-typing"></span></div>
+              </div>
+              <figcaption><span>Prompt preview · <a href="https://elevenlabs.io/blog/eleven-music-is-here">ElevenLabs</a></span><a href="#listening" id="use-compose-prompt">Try this prompt in the Listening Room →</a></figcaption>
+              <p class="sr-only" id="compose-description"></p>
+            </figure>
+            <figure id="translate-flow" hidden aria-label="Translation of one example feature vector into a composition prompt">
+              <div class="translate-pipeline">
+                <div class="translate-input">
+                  <h3>Feature vector</h3>
+                  <dl>
+                    <div><dt>Δ pitch</dt><dd>+2</dd></div>
+                    <div><dt>BPM</dt><dd>84</dd></div>
+                    <div><dt>P(jazz)</dt><dd>0.62</dd></div>
+                  </dl>
+                </div>
+                <div class="translate-map">
+                  <h3>Musical instructions</h3>
+                  <ul><li>Up a whole step</li><li>84 beats per minute</li><li>Jazz as an option</li></ul>
+                </div>
+                <div class="translate-output">
+                  <h3>Prompt for ElevenLabs</h3>
+                  <blockquote><span>Begin with a rising whole step.</span> <span>Set the tempo to 84 BPM.</span> <span>Try a jazz arrangement.</span></blockquote>
+                </div>
+              </div>
+            </figure>
+            <figure id="decode-flow" hidden aria-label="EEG decoding flowchart">
+              <div class="decode-pipeline">
+                <div class="decode-panel"><h3>EEG snapshot</h3><svg class="decode-wave" viewBox="0 0 154 86" aria-hidden="true"><rect x="21" y="8" width="129" height="68" rx="3"/><text x="1" y="25">Fz</text><polyline points="21,22.0 22,23.1 23,24.0 24,24.4 25,24.4 26,23.9 27,23.2 28,22.6 29,22.2 30,22.1 31,22.2 32,22.3 33,22.3 34,22.0 35,21.4 36,20.6 37,19.9 38,19.4 39,19.4 40,19.9 41,20.8 42,22.0 43,23.1 44,23.9 45,24.2 46,24.1 47,23.6 48,23.1 49,22.6 50,22.4 51,22.5 52,22.6 53,22.8 54,22.7 55,22.3 56,21.9 57,21.7 58,22.2 59,23.6 60,25.5 61,26.7 62,26.5 63,24.9 64,22.5 65,20.3 66,18.8 67,18.1 68,18.2 69,18.8 70,19.7 71,20.8 72,21.8 73,22.6 74,22.9 75,22.9 76,22.3 77,21.4 78,20.4 79,19.6 80,19.1 81,19.2 82,19.8 83,20.8 84,21.9 85,22.8 86,23.3 87,23.5 88,23.3 89,23.0 90,22.8 91,22.7 92,22.9 93,23.2 94,23.5 95,23.6 96,23.2 97,22.5 98,21.5 99,20.4 100,19.7 101,19.5 102,20.1 103,21.7 104,24.0 105,26.5 106,28.3 107,28.6 108,27.2 109,24.7 110,22.2 111,20.3 112,19.4 113,19.5 114,20.2 115,21.1 116,21.8 117,22.0 118,21.7 119,21.0 120,20.1 121,19.4 122,19.1 123,19.3 124,20.0 125,20.9 126,21.7 127,22.3 128,22.6 129,22.6 130,22.5 131,22.4 132,22.4 133,22.8 134,23.3 135,23.9 136,24.2 137,24.2 138,23.6 139,22.7 140,21.5 141,20.4 142,19.6 143,19.3 144,19.6 145,20.2 146,20.9 147,21.6 148,22.1 149,22.3 150,22.2"/><text x="1" y="47">Cz</text><polyline points="21,46.6 22,46.5 23,46.0 24,45.3 25,44.6 26,44.0 27,43.8 28,43.8 29,44.0 30,44.0 31,43.8 32,43.4 33,42.7 34,42.0 35,41.6 36,41.5 37,42.0 38,42.9 39,44.0 40,45.2 41,46.0 42,46.4 43,46.3 44,45.8 45,45.2 46,44.6 47,44.2 48,44.2 49,44.3 50,44.4 51,44.4 52,44.0 53,43.4 54,42.6 55,41.9 56,41.7 57,42.3 58,44.0 59,46.5 60,49.2 61,50.9 62,50.7 63,48.6 64,45.7 65,42.8 66,40.8 67,39.9 68,40.1 69,41.1 70,42.3 71,43.3 72,43.8 73,43.8 74,43.2 75,42.4 76,41.6 77,41.2 78,41.3 79,41.8 80,42.8 81,43.9 82,44.9 83,45.6 84,45.8 85,45.6 86,45.3 87,44.9 88,44.7 89,44.7 90,44.9 91,45.2 92,45.3 93,45.0 94,44.3 95,43.4 96,42.4 97,41.5 98,41.1 99,41.3 100,42.0 101,43.1 102,44.6 103,46.3 104,48.0 105,49.4 106,50.0 107,49.6 108,48.2 109,46.2 110,44.5 111,43.3 112,42.8 113,42.6 114,42.5 115,42.2 116,41.7 117,41.1 118,40.7 119,40.7 120,41.1 121,41.8 122,42.8 123,43.8 124,44.5 125,44.9 126,45.0 127,44.8 128,44.6 129,44.6 130,44.8 131,45.2 132,45.7 133,46.0 134,46.0 135,45.5 136,44.6 137,43.5 138,42.4 139,41.5 140,41.2 141,41.4 142,42.1 143,42.9 144,43.7 145,44.3 146,44.6 147,44.5 148,44.4 149,44.3 150,44.4"/><text x="1" y="69">Pz</text><polyline points="21,67.4 22,66.5 23,65.9 24,65.5 25,65.5 26,65.6 27,65.7 28,65.7 29,65.3 30,64.8 31,64.2 32,63.7 33,63.7 34,64.1 35,65.0 36,66.1 37,67.3 38,68.2 39,68.6 40,68.5 41,68.0 42,67.2 43,66.5 44,66.1 45,65.9 46,65.9 47,66.1 48,66.1 49,65.9 50,65.3 51,64.6 52,63.9 53,63.5 54,63.5 55,64.1 56,65.2 57,66.9 58,68.9 59,71.0 60,72.6 61,72.9 62,71.6 63,69.2 64,66.3 65,64.0 66,62.8 67,62.6 68,63.0 69,63.6 70,64.0 71,64.1 72,63.8 73,63.4 74,63.1 75,63.3 76,63.9 77,64.9 78,66.0 79,67.1 80,67.8 81,68.1 82,67.9 83,67.5 84,67.0 85,66.6 86,66.5 87,66.7 88,66.9 89,66.9 90,66.8 91,66.2 92,65.4 93,64.4 94,63.6 95,63.2 96,63.3 97,63.9 98,64.9 99,66.0 100,67.0 101,67.8 102,68.3 103,68.8 104,69.4 105,70.1 106,70.6 107,70.5 108,69.8 109,68.5 110,67.0 111,65.4 112,64.1 113,62.9 114,62.1 115,61.6 116,61.7 117,62.3 118,63.3 119,64.5 120,65.7 121,66.6 122,67.2 123,67.3 124,67.1 125,66.9 126,66.7 127,66.7 128,67.0 129,67.4 130,67.7 131,67.7 132,67.3 133,66.5 134,65.4 135,64.3 136,63.5 137,63.1 138,63.3 139,64.0 140,64.9 141,65.8 142,66.5 143,66.9 144,66.9 145,66.7 146,66.5 147,66.5 148,66.8 149,67.3 150,67.8"/></svg></div>
+                <div class="decode-panel"><h3>Pattern Recognizer</h3><svg class="decode-network" viewBox="0 0 225 93" role="img" aria-label="Temporal convolution produces feature maps. Channel mixing combines them, then pooling reduces the result to a vector."><path d="M58 38h27m-5 -4 5 4-5 4 M140 38h26m-5 -4 5 4-5 4"/><rect x="6" y="19" width="42" height="45" rx="2"/><rect x="9" y="16" width="42" height="45" rx="2"/><rect x="12" y="13" width="42" height="45" rx="2"/><path d="M15 24.2h36" opacity=".5"/><path d="M15 35.5h36" opacity=".5"/><path d="M15 46.8h36" opacity=".5"/><rect x="91" y="25" width="30" height="32" rx="2"/><rect x="94" y="22" width="30" height="32" rx="2"/><rect x="97" y="19" width="30" height="32" rx="2"/><rect x="100" y="16" width="30" height="32" rx="2"/><path d="M103 24.0h24" opacity=".5"/><path d="M103 32.0h24" opacity=".5"/><path d="M103 40.0h24" opacity=".5"/><rect x="176" y="12" width="18" height="8" rx="1" style="fill:#456750"/><rect x="176" y="22" width="18" height="8" rx="1" style="fill:#8bb895"/><rect x="176" y="32" width="18" height="8" rx="1" style="fill:#5e8c73"/><rect x="176" y="42" width="18" height="8" rx="1" style="fill:#bbcc96"/><rect x="176" y="52" width="18" height="8" rx="1" style="fill:#698c75"/><text x="30" y="84">Conv 1D</text><text x="110" y="84">Mix channels</text><text x="185" y="84">Pool</text></svg></div>
+                <div class="decode-panel"><h3>Feature dataset</h3>
+                  <table class="decode-row"><caption>features.csv · one row</caption><thead><tr><th>Δ pitch</th><th>BPM</th><th>P(jazz)</th></tr></thead><tbody><tr><td>+2</td><td>84</td><td>0.62</td></tr></tbody></table>
+                </div>
+              </div>
+              <figcaption>Illustrative EEG and model output. The example row suggests that the next note rises two semitones, the pulse is 84 BPM, and jazz is one possible style.</figcaption>
+            </figure>
+            <figure id="record-headset" hidden aria-label="Exploded view of the Mind Composer concept headset">
+              <div class="headset-render" role="img" aria-label="Scalp contacts beneath a padded headband. Two boards slide out of the right earcup, revealing the EEG acquisition board and the processor that runs the recognition model.">
+                <i class="headset-body"></i><i class="headset-capturer"></i><i class="headset-recognizer"></i>
+              </div>
+              <figcaption>
+                <div><strong>Scalp electrodes</strong><span>Pick up the listener’s EEG.</span></div>
+                <div><strong>EEG Capturer</strong><span>Samples and time-stamps the signal.</span></div>
+                <div><strong>Pattern Recognizer</strong><span>Estimates notes and rhythm from each snapshot.</span></div>
+              </figcaption>
+            </figure>
+            <figure id="listening-example" hidden aria-labelledby="example-title">
+              <div class="example-heading"><h3 id="example-title">What happens when you hear four notes?</h3><button type="button">▶  Play example</button></div>
+              <div class="signal-flow" aria-hidden="true">
+                <div><small>Melody →</small><canvas class="score-strip"></canvas></div>
+                <div><small>Listener →</small><canvas class="example-brain"></canvas></div>
+                <div><small>Scalp EEG</small><canvas class="eeg-traces"></canvas></div>
+              </div>
+              <figcaption>Dashed lines mark when each note begins. Look for a small deflection just after each line across three simulated scalp channels. These illustrative traces share the melody’s timing. <a href="https://doi.org/10.3389/fnins.2021.673401">Read the EEG study ↗</a></figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section id="listening" class="page" data-view hidden aria-labelledby="room-title">
+      <div class="room-art" aria-hidden="true"><canvas id="headphone-brain"></canvas></div>
+      <div class="room-workspace">
+        <h1 id="room-title" tabindex="-1">Listening Room <small>--Powered by ElevenLabs</small></h1>
+        <form id="compose-form" class="console">
+          <label for="music-prompt" class="console-heading">Build your own tracks!</label>
+          <textarea id="music-prompt" required maxlength="4100" rows="3" placeholder="Soft piano at 76 BPM, a muted kick, and strings that swell into the last chord…"></textarea>
+          <div class="console-controls"><div class="choice-field"><span id="length-label">Length</span><div class="choice">
+            <button class="choice-trigger" type="button" id="clip-length" value="30" popovertarget="length-menu" aria-labelledby="length-label length-value"><span id="length-value">30 seconds</span><i aria-hidden="true"></i></button>
+            <div class="choice-menu" popover id="length-menu" role="group" aria-labelledby="length-label"></div>
+          </div></div><button class="pill" id="generate-track" disabled>Generate music</button></div>
+          <p id="generate-status" class="room-note" role="status"></p>
+        </form>
+        <p id="connection-status" class="room-note" role="status"></p>
+        <div class="console editor">
+          <div class="take-header"><span id="take-label">Track versions</span><div class="choice take-choice">
+            <button class="choice-trigger" type="button" id="take-list" popovertarget="version-menu" aria-labelledby="take-label take-value"><span id="take-value">Choose a take</span><i aria-hidden="true"></i></button>
+            <div class="choice-menu" popover id="version-menu" role="group" aria-labelledby="take-label"></div>
+          </div></div>
+          <div class="wave-readout"><span id="wave-clock">0:00 / 0:00</span><canvas id="live-signal" aria-hidden="true"></canvas></div>
+          <div class="wave-area"><canvas id="track-wave" aria-label="Audio waveform. Click to seek or drag to select a range. The player and time fields also work with the keyboard."></canvas></div>
+          <audio id="take-player" controls preload="metadata" aria-label="Current version"></audio>
+          <form id="edit-form">
+            <div class="range-controls"><label>Start (s) <input type="number" id="range-start" min="0" step=".01" required></label><label>End (s) <input type="number" id="range-end" min="0" step=".01" required></label><button type="button" id="play-range">Play selection</button></div>
+            <label for="edit-prompt">Change this selection</label>
+            <textarea id="edit-prompt" required maxlength="3000" rows="2" placeholder="Bring in brushed drums and let the piano ring out."></textarea>
+            <div class="console-controls"><span class="room-note">Saves a new version.</span><button class="pill" id="revise-track" disabled>Replace selection</button></div>
+          </form>
+        </div>
+        <p id="room-status" class="room-note" role="status"></p>
+      </div>
+    </section>
+<section id="references" class="page research-page" data-view hidden aria-labelledby="references-title">
+  <h1 id="references-title" tabindex="-1">References</h1>
+  <p class="research-lede">How much of a melody can we recover from brain activity?</p>
+  <div class="evidence-grid">
+    <article><h2>Hearing a song</h2><p>While patients listened to Pink Floyd’s “Another Brick in the Wall, Part 1,” a decoder recovered enough of the guitar rhythm and vocal line to make a short passage recognizable.</p><a href="https://doi.org/10.1371/journal.pbio.3002176.g003">Compare the original and reconstruction in Figure 3 ↗</a></article>
+    <article><h2>Imagining a phrase</h2><p>With four Bach chorales, scalp EEG carried enough timing and pitch information to match an imagined passage to a known score. In a separate experiment, MEG also distinguished a three-note phrase imagined forwards or backwards.</p><p class="short-cite">Di Liberto et al. (2021) · Quiroga-Martinez et al. (2024)</p></article>
+    <article><h2>Composing a new melody</h2><p>Mind Composer asks what happens when the phrase exists only in the composer’s head. A creative interface would need to recover an unfamiliar motif, play it back, and let the composer steer the next version. That feedback loop is the project’s design proposal.</p></article>
+  </div>
+  <h2 class="research-subhead">Research articles</h2>
+  <p class="research-caption">APA 7th edition · Each entry includes the finding it supports.</p>
+  <ul class="research-list"><li><p class="apa">Bellier, L., Llorens, A., Marciano, D., Gunduz, A., Schalk, G., Brunner, P., &amp; Knight, R. T. (2023). Music can be reconstructed from human auditory cortex activity using nonlinear decoding models. <i>PLOS Biology, 21</i>(8), Article e3002176. <a href="https://doi.org/10.1371/journal.pbio.3002176">https://doi.org/10.1371/journal.pbio.3002176</a></p><p class="study-note">Across 29 patients listening to Pink Floyd, 347 implanted electrodes responded to the song. A model recovered vocal phrasing and rhythm guitar in a 15-second excerpt withheld from training. Right superior temporal cortex made a particularly important contribution.</p></li>
+<li><p class="apa">Di Liberto, G. M., Marion, G., &amp; Shamma, S. A. (2021). Accurate decoding of imagined and heard melodies. <i>Frontiers in Neuroscience, 15</i>, Article 673401. <a href="https://doi.org/10.3389/fnins.2021.673401">https://doi.org/10.3389/fnins.2021.673401</a></p><p class="study-note">Twenty-one professional musicians read scores and followed a tactile metronome while hearing or imagining four Bach chorales. The decoder matched individual EEG segments to known passages. For segments of 4.8 seconds or longer, note-onset decoding exceeded chance for every participant in both conditions.</p></li>
+<li><p class="apa">Doelling, K. B., &amp; Poeppel, D. (2015). Cortical entrainment to music and its modulation by expertise. <i>Proceedings of the National Academy of Sciences of the United States of America, 112</i>(45), E6233–E6242. <a href="https://doi.org/10.1073/pnas.1508431112">https://doi.org/10.1073/pnas.1508431112</a></p><p class="study-note">Magnetoencephalography (MEG) showed that cortical activity could follow the rate of notes in musical excerpts. The strength of this alignment varied with musical training.</p></li>
+<li><p class="apa">González, A., Modroño, C., Santapau, M., &amp; González, J. J. (2022). Comparing brain responses to different styles of music through their real and imagined interpretation: An analysis based on EEG connectivity networks. <i>Medical Sciences Forum, 8</i>(1), Article 13. <a href="https://doi.org/10.3390/IECBS2021-10667">https://doi.org/10.3390/IECBS2021-10667</a></p><p class="study-note">In this conference proceedings study, 12 expert cellists performed or imagined memorized tonal and atonal excerpts. During imagined performance, the two styles differed in how efficiently nearby sites in the EEG network exchanged information.</p></li>
+<li><p class="apa">Halpern, A. R., &amp; Zatorre, R. J. (1999). When that tune runs through your head: A PET investigation of auditory imagery for familiar melodies. <i>Cerebral Cortex, 9</i>(7), 697–704. <a href="https://doi.org/10.1093/cercor/9.7.697">https://doi.org/10.1093/cercor/9.7.697</a></p><p class="study-note">After hearing the opening notes of a familiar tune, participants imagined how it continued. PET imaging implicated right auditory association cortex and frontal regions in recalling the tune, with the supplementary motor area contributing to imagery.</p></li>
+<li><p class="apa">Marion, G., Di Liberto, G. M., &amp; Shamma, S. A. (2021). The music of silence: Part I: Responses to musical imagery encode melodic expectations and acoustics. <i>The Journal of Neuroscience, 41</i>(35), 7435–7448. <a href="https://doi.org/10.1523/JNEUROSCI.0183-21.2021">https://doi.org/10.1523/JNEUROSCI.0183-21.2021</a></p><p class="study-note">In the Bach imagery experiment, scalp EEG tracked when a musician expected a note and how surprising that note was in context. Modeled musical expectations explained activity beyond the contribution of basic acoustic features.</p></li>
+<li><p class="apa">Martin, S., Mikutta, C., Leonard, M. K., Hungate, D., Koelsch, S., Shamma, S., Chang, E. F., Millán, J. del R., Knight, R. T., &amp; Pasley, B. N. (2018). Neural encoding of auditory features during music perception and imagery. <i>Cerebral Cortex, 28</i>(12), 4222–4233. <a href="https://doi.org/10.1093/cercor/bhx277">https://doi.org/10.1093/cercor/bhx277</a></p><p class="study-note">One pianist played with the speakers on and then muted. Implanted electrodes recorded high-gamma power (70–150 Hz). Some sites showed similar tuning to sound frequency and timing across conditions. With the keyboard providing a timing reference, the team partially reconstructed the imagined sound’s spectrogram.</p></li>
+<li><p class="apa">Norman-Haignere, S., Kanwisher, N. G., &amp; McDermott, J. H. (2015). Distinct cortical pathways for music and speech revealed by hypothesis-free voxel decomposition. <i>Neuron, 88</i>(6), 1281–1296. <a href="https://doi.org/10.1016/j.neuron.2015.11.035">https://doi.org/10.1016/j.neuron.2015.11.035</a></p><p class="study-note">Listeners heard 165 natural sounds during functional MRI. One response pattern in nonprimary auditory cortex responded strongly to music and weakly to speech and environmental sounds. The researchers inferred this selectivity from activity pooled across many neurons.</p></li>
+<li><p class="apa">Nozaradan, S., Peretz, I., Missal, M., &amp; Mouraux, A. (2011). Tagging the neuronal entrainment to beat and meter. <i>The Journal of Neuroscience, 31</i>(28), 10234–10240. <a href="https://doi.org/10.1523/JNEUROSCI.0411-11.2011">https://doi.org/10.1523/JNEUROSCI.0411-11.2011</a></p><p class="study-note">The same 2.4-Hz pulse produced different EEG patterns depending on how listeners grouped it. Imagining groups of two added a response at 1.2 Hz, while groups of three produced a response at 0.8 Hz. The recording captured how listeners organized the beat.</p></li>
+<li><p class="apa">Quiroga-Martinez, D. R., Fernández Rubio, G., Bonetti, L., Achyutuni, K. G., Tzovara, A., Knight, R. T., &amp; Vuust, P. (2024). Decoding reveals the neural representation of perceived and imagined musical sounds. <i>PLOS Biology, 22</i>(10), Article e3002858. <a href="https://doi.org/10.1371/journal.pbio.3002858">https://doi.org/10.1371/journal.pbio.3002858</a></p><p class="study-note">Seventy-one participants heard three notes, then imagined them in the original or reverse order. MEG patterns distinguished the sequences. Frontal, parietal, sensorimotor and deeper regions carried sequence information. Some patterns switched sign between hearing and imagery, and reversing the sequence changed its representation.</p></li>
+<li><p class="apa">Wu, Y., Teng, X., &amp; Du, Y. (2025). Eye blinks synchronize with musical beats during music listening. <i>PLOS Biology, 23</i>(11), Article e3003456. <a href="https://doi.org/10.1371/journal.pbio.3003456">https://doi.org/10.1371/journal.pbio.3003456</a></p><p class="study-note">Across four experiments involving 123 young nonmusicians, spontaneous blinks tended to align with musical beats. EEG measurements linked the timing of blinks to neural beat tracking, connecting a measurable movement to the perception of rhythm.</p></li></ul>
+  <details class="source-notes"><summary>Reporting, versions and corrections</summary>
+    <p>The journal and PubMed Central records for the 71-person MEG experiment describe the same study. The bibliography uses the second author’s name as corrected by <a href="https://doi.org/10.1371/journal.pbio.3003445">the journal in 2025</a>. The <a href="https://doi.org/10.1101/2022.01.27.478085">Pink Floyd preprint</a> is represented by Bellier et al.’s final 2023 article.</p>
+    <p>Tibo, Geirnaert and Bertrand withdrew their 2020 preprint after correcting an analysis error. Imagery decoding then fell below statistical significance. The authors requested that the paper no longer be cited. <a href="https://doi.org/10.1101/2020.09.30.320176">Withdrawal notice ↗</a></p>
+    <h3>Coverage of the original studies</h3>
+    <ul class="coverage">
+      <li>Tianqiao and Chrissy Chen Institute. (2023, August 16). <i>利用非线性解码模型从人类听觉皮层活动中复现音乐</i> [Reconstructing music from human auditory cortex activity using nonlinear decoding models]. <a href="https://classic.cheninstitute.org/zh/news/利用非线性解码模型从人类听觉皮层活动中复现音">https://classic.cheninstitute.org/zh/news/利用非线性解码模型从人类听觉皮层活动中复现音</a></li>
+      <li>Trafton, A. (2015, December 23). <i>音乐对我们的大脑有什么作用？</i> [What does music do to our brains?]. World Economic Forum. <a href="https://cn.weforum.org/stories/emerging-technologies/what-does-music-do-to-our-brains">https://cn.weforum.org/stories/emerging-technologies/what-does-music-do-to-our-brains</a></li>
+      <li>杜忆研究组. (2025, November 18). <i>心理所研究发现：听音乐时眨眼会与音乐节拍同步，揭示听觉-运动新链接</i> [Eye blinks synchronize with musical beats]. 中国科学院心理研究所. <a href="https://psych.cas.cn/news/kyjz/202511/t20251118_8013468.html">https://psych.cas.cn/news/kyjz/202511/t20251118_8013468.html</a></li>
+    </ul>
+  </details>
+</section>
+  </main>
+</body>
+</html>
