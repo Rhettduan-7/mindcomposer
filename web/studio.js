@@ -479,7 +479,7 @@ function navigate(moveFocus) {
   studioLink.hash = inListeningRoom ? 'workflow' : 'listening';
   studioLink.textContent = inListeningRoom ? 'Workflow' : 'Listening room';
   const heading = active.querySelector('h1');
-  document.title = 'Mind Compose — ' + (active.id === 'home' ? 'Hear the rhythm in your brain' : active.id === 'listening' ? 'Listening room' : heading.textContent);
+  document.title = 'Mind Composer — ' + (active.id === 'home' ? 'Hear the rhythm in your brain' : active.id === 'listening' ? 'Listening room' : heading.textContent);
   window.scrollTo(0, 0);
   if (moveFocus) heading.focus({preventScroll: true});
 }
