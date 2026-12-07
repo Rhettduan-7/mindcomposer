@@ -10,20 +10,20 @@ Mind Composer is a concept for a pair of headphones with a built-in, noninvasive
 By pairing those recordings with the passages you heard, an onboard model could learn how your brain responds to different musical features. When you imagine a phrase of your own, the model would look for familiar patterns. It might estimate that the next note rises, that the phrase has a slow pulse, or that a certain style fits what you have in mind. 
 Mind Composer would turn those estimates into a prompt for an AI composition tool such as Eleven Music. You could listen to several takes, pick the closest one, and use your listening responses to help guide the next round.
 
-**How we built it**_
+_**How we built it**_
 
 I designed Mind Composer around a twenty-year horizon. For NeuroHack, I built an interactive website that lets visitors follow an imagined melody through six stages, from the first idea to a playback-and-refinement loop. The site also includes a Listening Room where visitors can audition example tracks. In the local version, they can enter a prompt and generate music through the ElevenLabs Music API.
 The project concept and workflow are my own. I worked with OpenAI Codex, which wrote all the code for the website. I defined the design requirements, tested the interactions, debugged issues, and gave feedback through successive revisions. Some of my visual choices, particularly the exploded headset view and the way the workflow presents its components, were inspired by Neuralink’s product demonstrations.
 
-**Challenges we ran into**_
+_**Challenges we ran into**_
 
 Building the website went smoothly overall. The hardest part was deciding how to demonstrate the step between recording a brain signal and making a musical decision. I couldn’t build the headset or collect enough EEG data to train and validate a decoder during the hackathon. To make that step concrete, I designed a worked example that visitors can trace through the site. They can see how an estimated rise in pitch and a tempo of 84 BPM would become instructions for the music generator.
 
-**Accomplishments that we're proud of**_
+_**Accomplishments that we're proud of**_
 
 I’m proud that someone can experience the idea through sound. A visitor can play a short melody, watch its timing alongside an illustrative EEG trace, and follow that same musical idea all the way to a composition prompt. My favorite moment is hearing the resulting take and asking, “Is that what I had in mind?” That brings the project back to the feeling that inspired it.
 
-**What we learned**_
+_**What we learned**_
 
 The most exciting part of my research was discovering how much scientists have already been able to measure. I read about researchers using scalp EEG to match an imagined musical passage to one of several known Bach scores. That result helped me understand both the promise of the idea and the size of the next challenge. Matching a recording to a known passage gives the model a set of candidates. Someone composing an original melody may be imagining a phrase that has never been recorded.
 That distinction shaped my design. Even a partial estimate, such as whether a phrase rises or falls, could give a musician something useful to listen to and build on.
