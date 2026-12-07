@@ -171,6 +171,7 @@
           <div class="wave-readout"><span id="wave-clock">0:00 / 0:00</span><canvas id="live-signal" aria-hidden="true"></canvas></div>
           <div class="wave-area"><canvas id="track-wave" aria-label="Audio waveform. Click to seek or drag to select a range. The player and time fields also work with the keyboard."></canvas></div>
           <audio id="take-player" controls preload="metadata" aria-label="Current version"></audio>
+          <a id="download-take" class="room-note" hidden>Download this version (.wav)</a>
           <form id="edit-form">
             <div class="range-controls"><label>Start (s) <input type="number" id="range-start" min="0" step=".01" required></label><label>End (s) <input type="number" id="range-end" min="0" step=".01" required></label><button type="button" id="play-range">Play selection</button></div>
             <label for="edit-prompt">Change this selection</label>

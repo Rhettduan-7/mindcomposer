@@ -1,8 +1,8 @@
-const endsAt = Date.parse('2026-12-07T00:00:00-06:00');
-const limitMs = 300000;
-const event = 'neurohack-2026-round-2';
-const closed = 'The NeuroHack live generation session has ended. The demo tracks are still available.';
-const exhausted = 'The shared five-minute generation allowance has been used. You can still audition the demo.';
+const endsAt = Date.parse('2026-12-07T02:00:00-06:00');
+const limitMs = 120000;
+const event = 'portfolio-recording-2026-12-07';
+const closed = 'Live recording has ended. You can still play the demo and download takes from this session.';
+const exhausted = 'The shared recording allowance has been used. Playback and downloads are still available.';
 const unavailable = 'Live generation is awaiting setup. You can play the demo track now.';
 
 function json(body, status = 200) {
@@ -19,7 +19,7 @@ async function musicAPI(request, env, path) {
     const remainingMs = limitMs - session.reserved_ms;
     const ready = remainingMs >= 3000;
     return json({ready, remainingMs, endsAt, message:ready ?
-      'Live generation is open through Sunday, December 6 (Chicago time). ' + Math.floor(remainingMs/1000) + ' seconds remain across all visitors.' : exhausted});
+      'Recording is open until 2:00 AM Chicago time, December 7. ' + Math.floor(remainingMs/1000) + ' seconds remain across all visitors.' : exhausted});
   }
   if (path !== '/api/music' || request.method !== 'POST') return json({error:'Unknown route.'},404);
   if (request.headers.get('Origin') !== new URL(request.url).origin) return json({error:'Open the Listening Room to generate a track.'},403);

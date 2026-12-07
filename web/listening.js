@@ -194,12 +194,17 @@
     player.pause();auditionEnd=null;active=takes[index];versionMenu.sync(index);
     document.dispatchEvent(new CustomEvent('listening-take', {detail: active.activity}));
     player.src=active.url;
+    const download=byId('download-take');
+    download.href=active.url;
+    download.download=active.filename;
+    download.hidden=false;
     const end=Math.floor(active.buffer.duration*100)/100;
     startInput.max=end;endInput.max=end;startInput.value=0;endInput.value=Math.min(end,6);
     drawWave();
   }
   function addTake(buffer,label,prompt){
-    const take={buffer,prompt,shape:envelope(buffer),activity:musicActivity(buffer),url:URL.createObjectURL(wav(buffer))};
+    const filename='Mind-Composer-'+label.replace(/[^\p{L}\p{N}]+/gu,'-').replace(/-$/,'')+'.wav';
+    const take={buffer,prompt,filename,shape:envelope(buffer),activity:musicActivity(buffer),url:URL.createObjectURL(wav(buffer))};
     takes.push(take);versionMenu.add(takes.length-1,label);selectTake(takes.length-1);
   }
   new ResizeObserver(updateTransport).observe(wave);
